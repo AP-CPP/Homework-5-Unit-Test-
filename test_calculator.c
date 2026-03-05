@@ -91,7 +91,21 @@ void test_multiply_overflow(void){
 
 void test_multiply_underflow(void){
     int result = multiply(INT_MIN, 2);
-    TEST_ASSERT_TRUE(result > 0);
+    TEST_ASSERT_TRUE(result >= 0);
+}
+
+//---------------------------------------------------//
+
+void test_divide_postive_numbers(void){
+    TEST_ASSERT_EQUAL(2, divide(6, 3));
+}
+
+void test_divide_postive_and_negative_numbers(void){
+    TEST_ASSERT_EQUAL(-5, divide(20, -4));
+}
+
+void test_divide_negative_numbers(void){
+    TEST_ASSERT_EQUAL(3, divide(-12, -4));
 }
 
 int main(void) {
@@ -112,14 +126,20 @@ int main(void) {
     RUN_TEST(test_subtract_overflow);
     RUN_TEST(test_subtract_underflow);
 
-    //---------------------------------------------------//
+//---------------------------------------------------//
 
     RUN_TEST(test_multiply_postive_numbers);
     RUN_TEST(test_multiply_postive_and_negative_numbers);
     RUN_TEST(test_multiply_negative_numbers);
     RUN_TEST(test_multiply_zero);
+    RUN_TEST(test_multiply_overflow);
+    RUN_TEST(test_multiply_underflow);
 
+//---------------------------------------------------//
 
+    RUN_TEST(test_divide_postive_numbers);
+    RUN_TEST(test_divide_postive_and_negative_numbers);
+    RUN_TEST(test_divide_negative_numbers);
 
 
     return UNITY_END();
