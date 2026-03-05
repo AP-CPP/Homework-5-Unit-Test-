@@ -84,6 +84,16 @@ void test_multiply_zero(void){
     TEST_ASSERT_EQUAL(0, multiply(0, 0));
 }
 
+void test_multiply_overflow(void){
+    int result = multiply(INT_MAX, 2);
+    TEST_ASSERT_TRUE(result < 0);
+}
+
+void test_multiply_underflow(void){
+    int result = multiply(INT_MIN, 2);
+    TEST_ASSERT_TRUE(result > 0);
+}
+
 int main(void) {
     UNITY_BEGIN();
     RUN_TEST(test_add_postive_numbers);
@@ -109,7 +119,7 @@ int main(void) {
     RUN_TEST(test_multiply_negative_numbers);
     RUN_TEST(test_multiply_zero);
 
-    
+
 
 
     return UNITY_END();
