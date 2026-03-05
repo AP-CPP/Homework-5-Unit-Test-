@@ -108,6 +108,24 @@ void test_divide_negative_numbers(void){
     TEST_ASSERT_EQUAL(3, divide(-12, -4));
 }
 
+void test_divide_zero(void){
+    TEST_ASSERT_EQUAL(0, divide(10, 0));
+    TEST_ASSERT_EQUAL(0, divide(0, 10));
+    TEST_ASSERT_EQUAL(0, divide(0, 0));
+}
+
+void test_divide_overflow(void){
+    int result = divide(INT_MAX, 1);
+    TEST_ASSERT_EQUAL(INT_MAX, result);
+}
+
+void test_divide_underflow(void){
+    int result = divide(INT_MIN, 1);
+    TEST_ASSERT_EQUAL(INT_MIN, result);
+}
+
+//---------------------------------------------------//
+
 int main(void) {
     UNITY_BEGIN();
     RUN_TEST(test_add_postive_numbers);
@@ -140,7 +158,11 @@ int main(void) {
     RUN_TEST(test_divide_postive_numbers);
     RUN_TEST(test_divide_postive_and_negative_numbers);
     RUN_TEST(test_divide_negative_numbers);
+    RUN_TEST(test_divide_zero);
+    RUN_TEST(test_divide_overflow);
+    RUN_TEST(test_divide_underflow);
 
+//---------------------------------------------------//
 
     return UNITY_END();
 }
